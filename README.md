@@ -8,9 +8,9 @@ classification and a fully connected network trained with backpropagation.
 
 No TensorFlow, PyTorch, or scikit-learn model implementations are used. Every
 weight update, forward pass, and gradient is computed explicitly with NumPy.
-scikit-learn appears only in notebook 04, for the stratified
-train/validation split; the models and all evaluation metrics are implemented
-in this repository.
+scikit-learn appears only in notebook 04 and the root end-to-end notebook, for
+the stratified train/validation split; the models and all evaluation metrics
+are implemented in this repository.
 
 ---
 
@@ -23,9 +23,9 @@ XOR. The project demonstrates both sides of that statement experimentally, then
 shows how adding hidden layers and a differentiable loss removes the
 limitation.
 
-All experiments run on a CPU. The four notebooks are self-contained and were
-executed from top to bottom; the results reported below are the outputs of
-those runs.
+All experiments run on a CPU. The four numbered notebooks and the root
+end-to-end notebook are self-contained and were executed from top to bottom;
+the results reported below are the outputs of those runs.
 
 ---
 
@@ -82,6 +82,12 @@ pentagon-perceptron/
 │   ├── data_loader.py          # MNIST download, IDX parsing, dataset builders
 │   ├── metrics.py              # confusion matrix, precision, recall, F1
 │   └── visualization.py        # decision boundaries, curves, samples, filters
+├── tests/
+│   ├── test_perceptron.py      # threshold, updates, AND/XOR behaviour
+│   ├── test_mlp.py             # forward pass, softmax, loss, XOR, save/load
+│   ├── test_gradients.py       # finite-difference gradient checks
+│   ├── test_data_loader.py     # IDX parsing, split shapes, synthetic data
+│   └── test_metrics.py         # accuracy, confusion matrix, P/R/F1
 ├── results/
 │   ├── figures/                # tracked PNG figures used in this README
 │   ├── logs/                   # generated training CSV logs (ignored)
@@ -179,8 +185,10 @@ networks.
 
 The notebook begins with a fully worked manual example. With
 `x = (2, 3)`, `w = (-0.2, 0.1)`, `b = -0.5`, and `η = 0.1`, the score is
-`z = -0.5`, so `ŷ = 0`. For the true label `y = 1` the error is `1`, giving
-`w = (-0.4, 0.5)` and `b = 0.1`. The notebook then calls
+`z = (-0.2)(2) + (0.1)(3) - 0.5 = -0.6`, so `ŷ = 0`. For the true label
+`y = 1` the error is `e = 1`, so
+`w ← (-0.2, 0.1) + 0.1(1)(2, 3) = (0, 0.4)` and
+`b ← -0.5 + 0.1(1) = -0.4`. The notebook then calls
 `Perceptron.update` on the same input and asserts that the results agree.
 
 | Experiment | Separable? | Training accuracy | Epochs | Learned parameters |
@@ -248,8 +256,10 @@ learning rate 0.5, batch size 4, and 2,000 epochs.
 | Perceptron | 3 | 50% |
 | MLP 2→8→8→2 | 114 | **100%** |
 
-The final loss is 0.000589. All four points are classified correctly, with
-output probabilities within about `0.0001` of 0 or 1. The notebook also
+The final loss is 0.000589. All four points are classified correctly. The
+least confident prediction is `(0, 0)`, with `P(class 0) = 0.9978` and
+`P(class 1) = 0.0022`, so every probability is within about `0.002` of 0 or 1.
+The notebook also
 inspects the hidden activations and output logits to show how the hidden
 layers bend the input space so that a linear output layer can separate it.
 
@@ -361,10 +371,12 @@ python -m nbconvert --to notebook --execute --inplace notebooks/03_mlp_xor.ipynb
 python -m nbconvert --to notebook --execute --inplace notebooks/04_mlp_mnist.ipynb
 ```
 
-Training the MNIST MLP takes one to two minutes on a CPU-only laptop
-depending on machine load; the main notebook and notebook 04 both print the
-measured time. Figures are written to `results/figures/`, training logs to
-`results/logs/`, and model checkpoints to `results/saved_models/`.
+Training the MNIST MLP typically takes one to two minutes on an unloaded
+CPU-only laptop. A later audit run on the same machine, under heavier load,
+measured 408 seconds for the same 20 epochs. The main notebook and notebook 04
+both print the measured time rather than assuming a value. Figures are written
+to `results/figures/`, training logs to `results/logs/`, and model checkpoints
+to `results/saved_models/`.
 
 ---
 
@@ -401,8 +413,29 @@ figures are the values produced in the verified run recorded in the notebooks.
   error was `3.7e-7`.
 - Model `save`/`load` round-trips were checked, including identical
   predictions after reloading.
-- All four notebooks were executed from top to bottom and contain no error
-  outputs.
+- All five notebooks (the four numbered notebooks and the root end-to-end
+  notebook) were executed from top to bottom and contain no error outputs.
+- The automated test suite in `tests/` passes; it covers perceptron updates,
+  MLP forward/backward passes, finite-difference gradient checks, XOR
+  learning, IDX loading, and the evaluation metrics.
+
+## Automated tests
+
+The `tests/` directory uses only the standard-library `unittest` framework, so
+no extra dependency is required. Run the suite from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests check behaviour rather than merely checking that functions run. They
+cover the threshold convention, one-step weight and bias updates (including
+the hand-worked example above), the no-update case, AND learning, the XOR
+failure of the linear perceptron, MLP forward shapes and probability
+normalisation, stable softmax, cross-entropy, finite-difference gradient
+checks for zero, one, and two hidden layers, MLP learning of XOR, save/load
+round-trips, IDX parsing and validation, the MNIST split shapes, and the
+accuracy, confusion-matrix, precision, recall, and F1 calculations.
 
 ## Evaluation
 
@@ -454,6 +487,14 @@ digits are confused (for example, 4/9 and 3/5/8).
 - [Contributions](docs/contributions.md) — milestone breakdown and AI-assistance
   disclosure.
 
-## Author
+## Contributors
 
-**ohnathani** — <https://github.com/ohnathani>
+This is a collaborative student project. The full contributor list and the
+project's AI-assistance disclosure are in
+[Contributions](docs/contributions.md).
+
+- Nathaniel (repository owner) — [@ohnathani](https://github.com/ohnathani)
+- Sara Belga — [@aratzki](https://github.com/aratzki)
+- Leo — [@C-Rndm](https://github.com/C-Rndm)
+- lumpybeez — [@crystalcantero](https://github.com/crystalcantero)
+- viaangela-max — [@viaangela-max](https://github.com/viaangela-max)

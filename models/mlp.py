@@ -106,11 +106,17 @@ class MLP:
         return X
 
     def _check_y(self, y: Iterable, n_samples: int) -> np.ndarray:
-        y = np.asarray(y).ravel().astype(int)
-        if y.shape[0] != n_samples:
+        raw = np.asarray(y).ravel()
+        if raw.shape[0] != n_samples:
             raise ValueError(
-                f"X and y have different lengths: {n_samples} vs {y.shape[0]}"
+                f"X and y have different lengths: {n_samples} vs {raw.shape[0]}"
             )
+        try:
+            y = raw.astype(int)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Labels must be integers") from exc
+        if not np.all(raw == y):
+            raise ValueError("Labels must be integers")
         if y.min() < 0 or y.max() >= self.n_classes:
             raise ValueError(
                 f"Labels must lie in [0, {self.n_classes - 1}]; "
