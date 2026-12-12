@@ -14,6 +14,20 @@ are implemented in this repository.
 
 ---
 
+## Explainer video
+
+[![Pentagon explainer video](video/output/pentagon_poster.jpg)](video/output/Pentagon_Perceptron_Explainer.mp4)
+
+A six-minute Manim explainer, **Pentagon — Artificial Intelligence and the
+Perceptron**, walks through the linear-algebra foundations, one verified
+perceptron update, the three required experiments, and the MLP extension.
+
+[Watch or download the MP4](video/output/Pentagon_Perceptron_Explainer.mp4)
+(1920 × 1080, 30 fps, 6:03). Rendering instructions and scene-by-scene notes
+are in [`video/README.md`](video/README.md).
+
+---
+
 ## Overview
 
 The perceptron is the oldest trainable neural classifier. It computes a

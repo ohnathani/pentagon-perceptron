@@ -11,3 +11,8 @@ jupyter>=1.0
 ipykernel>=6.25
 nbformat>=5.9
 nbconvert>=7.0
+
+# Explainer video (Manim Community Edition)
+manim>=0.19
+av>=12.0
+pillow>=10.0

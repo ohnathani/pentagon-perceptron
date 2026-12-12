@@ -28,6 +28,11 @@ results/saved_models/*
 !results/logs/.gitkeep
 !results/saved_models/.gitkeep
 
+# Manim render intermediates and local render logs (the final MP4 is tracked)
+video/media/
+video/inspect/
+video/*.log
+
 # Local history backup created by a previous tool
 .git-sha1-backup/
 .git-sha-backup/
