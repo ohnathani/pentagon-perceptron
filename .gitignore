@@ -22,7 +22,7 @@ archive.zip
 *.gz
 
 # Generated logs and model binaries: keep the folders, ignore their contents.
-# Figures ARE tracked because the README and documentation display them.
+# Figures ARE tracked because the README displays them.
 results/logs/*
 results/saved_models/*
 !results/logs/.gitkeep

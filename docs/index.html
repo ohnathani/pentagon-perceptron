@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pentagon Perceptron</title>
+    <meta
+      name="description"
+      content="Draw a digit and a multilayer perceptron trained from scratch with NumPy classifies it in the browser."
+    />
+    <meta name="theme-color" id="theme-color" content="#f5f5f1" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232447d8'/%3E%3Ctext x='16' y='24' font-size='20' font-family='system-ui' font-weight='700' text-anchor='middle' fill='white'%3E7%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">7</span>
+          <div class="brand-text">
+            <h1>Digit Classifier</h1>
+            <p class="tagline">
+              A 784 → 128 → 64 → 10 network, trained from scratch with NumPy,
+              running in your browser.
+            </p>
+          </div>
+        </div>
+        <button
+          id="theme"
+          class="icon-button"
+          type="button"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+        >
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+      </header>
+
+      <p id="banner" class="banner" role="alert" hidden></p>
+
+      <main class="sections">
+        <section class="panel" aria-labelledby="canvas-heading">
+          <p class="eyebrow">Canvas</p>
+          <div class="panel-head">
+            <h2 id="canvas-heading">Draw a digit</h2>
+            <span class="hint" id="status">waiting for a digit</span>
+          </div>
+          <p class="description">
+            Use the mouse or a finger. The stroke is cropped, scaled to 20 px and
+            centred by its centre of mass; thin, centred digits score best. The
+            sample buttons work from the keyboard.
+          </p>
+
+          <div class="workspace">
+            <div class="canvas-column">
+              <div class="pad-frame">
+                <canvas
+                  id="pad"
+                  width="280"
+                  height="280"
+                  aria-label="Drawing area. Drawing needs a mouse or a finger; the sample buttons work from the keyboard."
+                ></canvas>
+              </div>
+
+              <div class="controls">
+                <label class="brush" for="brush">
+                  <span>Brush</span>
+                  <input id="brush" type="range" min="6" max="32" step="1" value="18" />
+                </label>
+                <button id="clear" type="button" class="button">Clear</button>
+              </div>
+
+              <div class="samples" id="samples-wrap" hidden>
+                <span class="samples-label">or try a real MNIST image</span>
+                <div class="samples-buttons" id="samples"></div>
+              </div>
+            </div>
+
+            <div class="readout" aria-labelledby="readout-heading">
+              <div class="panel-head panel-head-tight">
+                <h2 class="subhead" id="readout-heading">Prediction</h2>
+                <span class="hint">softmax of ten logits</span>
+              </div>
+
+              <p class="visually-hidden" id="live" role="status" aria-live="polite"></p>
+
+              <div class="prediction">
+                <div class="prediction-digit is-empty" id="digit" aria-hidden="true">–</div>
+                <div class="prediction-meta">
+                  <p class="confidence" id="confidence">Draw something to classify</p>
+                  <p class="sample-note" id="sample-note"></p>
+                </div>
+              </div>
+
+              <ol class="bars" id="bars" role="list" aria-label="Probability for each digit"></ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel internals-card" aria-labelledby="internals-heading" data-state="empty">
+          <p class="eyebrow">Activations</p>
+          <div class="panel-head">
+            <h2 id="internals-heading">What the network sees</h2>
+            <span class="hint">white ink on black, as MNIST is stored</span>
+          </div>
+
+          <div class="internals">
+            <figure class="figure figure-input">
+              <canvas id="preview" width="112" height="112" aria-label="The 28 by 28 input image the network received"></canvas>
+              <figcaption>28 × 28 input</figcaption>
+            </figure>
+            <figure class="figure">
+              <canvas id="layer-a1" width="192" height="96" aria-label="Activations of the first hidden layer"></canvas>
+              <figcaption>hidden 1 · 128 units</figcaption>
+            </figure>
+            <figure class="figure">
+              <canvas id="layer-a2" width="96" height="96" aria-label="Activations of the second hidden layer"></canvas>
+              <figcaption>hidden 2 · 64 units</figcaption>
+            </figure>
+            <figure class="figure figure-logits">
+              <div class="logits" id="logits"></div>
+              <figcaption>logits, one per digit</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="credit-heading">
+          <p class="eyebrow">Credit</p>
+          <div class="panel-head">
+            <h2 id="credit-heading">Original model</h2>
+            <span class="hint">trained from scratch with NumPy</span>
+          </div>
+
+          <p class="description">
+            The network, its training notebook and every figure here come from
+            <a href="https://github.com/ohnathani/pentagon-perceptron">ohnathani/pentagon-perceptron</a>.
+            This page only replays the exported weights in JavaScript, so the demo can
+            run on GitHub Pages.
+          </p>
+
+          <p class="model-line" id="model-info">Loading model…</p>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p class="hint">
+          <a href="https://github.com/RJCed/pentagon-perceptron">Repository</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/RJCed/pentagon-perceptron/blob/main/MLP_Handwritten_Digit_Classifier.ipynb">Training notebook</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/RJCed/pentagon-perceptron/blob/main/documentation/references.md">References</a>
+        </p>
+      </footer>
+    </div>
+
+    <script src="./inference.js"></script>
+    <script src="./preprocess.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
