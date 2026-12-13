@@ -5,7 +5,7 @@
 
 ## Contributors
 
-This repository is a collaborative undergraduate project. All five people
+This repository is a collaborative undergraduate project. All six people
 below are project contributors and collaborators.
 
 | Name | GitHub profile |
@@ -15,6 +15,7 @@ below are project contributors and collaborators.
 | Leo | [@C-Rndm](https://github.com/C-Rndm) |
 | lumpybeez | [@crystalcantero](https://github.com/crystalcantero) |
 | viaangela-max | [@viaangela-max](https://github.com/viaangela-max) |
+| Arjay Cedigo | [@RJCed](https://github.com/RJCed) |
 
 The milestone table below records the project's deliverables. It is not an
 attribution of individual commits, and the Git history alone does not

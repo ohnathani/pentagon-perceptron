@@ -97,6 +97,7 @@ pentagon-perceptron/
 │   ├── metrics.py              # confusion matrix, precision, recall, F1
 │   └── visualization.py        # decision boundaries, curves, samples, filters
 ├── tests/
+│   ├── __init__.py
 │   ├── test_perceptron.py      # threshold, updates, AND/XOR behaviour
 │   ├── test_mlp.py             # forward pass, softmax, loss, XOR, save/load
 │   ├── test_gradients.py       # finite-difference gradient checks
@@ -106,6 +107,23 @@ pentagon-perceptron/
 │   ├── figures/                # tracked PNG figures used in this README
 │   ├── logs/                   # generated training CSV logs (ignored)
 │   └── saved_models/           # generated .npz model files (ignored)
+├── video/
+│   ├── README.md               # setup and render instructions
+│   ├── build_video.py          # renders every scene and concatenates them
+│   ├── components.py           # reusable Manim components
+│   ├── project_data.py         # verified values and models used by the scenes
+│   ├── styles.py               # shared colours and typography
+│   ├── tools_video.py          # PyAV helpers for inspecting and joining MP4s
+│   ├── manim.cfg               # Manim render configuration
+│   ├── scene_01_foundations.py # vectors, dot products, linear combinations, bias
+│   ├── scene_02_perceptron.py  # perceptron pipeline and decision boundary
+│   ├── scene_03_learning.py    # one complete, verified perceptron update
+│   ├── scene_04_experiments.py # AND, synthetic data, XOR
+│   ├── scene_05_mlp.py         # MLP extension, nonlinearity, results
+│   ├── scene_06_conclusion.py  # findings and closing sentence
+│   └── output/
+│       ├── Pentagon_Perceptron_Explainer.mp4
+│       └── pentagon_poster.jpg
 ├── docs/
 │   ├── references.md
 │   └── contributions.md
@@ -512,3 +530,4 @@ project's AI-assistance disclosure are in
 - Leo — [@C-Rndm](https://github.com/C-Rndm)
 - lumpybeez — [@crystalcantero](https://github.com/crystalcantero)
 - viaangela-max — [@viaangela-max](https://github.com/viaangela-max)
+- Arjay Cedigo — [@RJCed](https://github.com/RJCed)
