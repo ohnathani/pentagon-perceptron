@@ -124,9 +124,21 @@ pentagon-perceptron/
 │   └── output/
 │       ├── Pentagon_Perceptron_Explainer.mp4
 │       └── pentagon_poster.jpg
-├── docs/
+├── documentation/
 │   ├── references.md
 │   └── contributions.md
+├── docs/                       # the drawing demo, served by GitHub Pages as-is
+│   ├── index.html
+│   ├── style.css
+│   ├── app.js                  # canvas, read-out, sample buttons
+│   ├── inference.js            # the forward pass, in JavaScript
+│   ├── preprocess.js           # drawing -> 28x28 MNIST-style input
+│   ├── model.json              # exported weights (generated, committed)
+│   ├── samples.json            # four test images + their NumPy logits
+│   └── .nojekyll
+├── scripts/
+│   ├── export_web_model.py     # checkpoint -> docs/model.json (+ --check)
+│   └── check_web_model.mjs     # compares the JavaScript against NumPy
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -380,8 +392,54 @@ numbers, dimensions, and label counts.
 Start Jupyter from the repository root so the imports resolve:
 
 ```bash
+pip install -r requirements.txt
 jupyter notebook
 ```
+
+## The drawing demo
+
+`docs/` is a small static site: draw a digit with the mouse or a finger and the
+network classifies it in the browser. There is no server and no build step — the
+trained weights are exported to `docs/model.json` and the forward pass is
+re-implemented in `docs/inference.js`, because GitHub Pages cannot run Python.
+
+The page shows the predicted digit, the confidence, all ten probabilities, the
+28 × 28 image the network received, both hidden-layer activations and the raw
+logits. The page opens in a light theme and the header toggle switches to dark,
+remembering the choice on later visits. Four buttons load real MNIST test images; for those the page compares
+its own logits with the ones NumPy wrote into `docs/samples.json` and displays
+the difference, so the JavaScript is checked against Python every time it runs.
+
+Serve it locally from the repository root (fetching `model.json` needs HTTP,
+not `file://`):
+
+```bash
+python3 -m http.server -d docs
+# open http://localhost:8000/
+```
+
+To publish it: **Settings → Pages → Deploy from a branch**, branch `main`,
+folder `/docs`. The site is plain HTML, CSS and JavaScript, so GitHub serves the
+files exactly as they are (`.nojekyll` keeps Jekyll out of the way).
+
+`docs/model.json` is generated and committed, because the checkpoint it comes
+from lives in `results/saved_models/` which is ignored by Git and MNIST is not
+in the repository. Regenerate it after retraining, and verify at the same time:
+
+```bash
+python3 scripts/export_web_model.py --check
+```
+
+That rewrites `docs/model.json` and `docs/samples.json`, then runs the 200-image
+sample plus the four demo images through `node` and compares the JavaScript
+logits with NumPy's (largest difference is currently about 9e-5, against a
+tolerance of 1e-3). Commit the two JSON files with the change.
+
+`MLP_Handwritten_Digit_Classifier.ipynb` looks after itself in its first cell:
+it pip-installs whichever dependencies the kernel cannot import and, when
+`models/` and `utils/` are not on the machine, it fetches the repository from
+GitHub. Uploading only the `.ipynb` to Google Colab therefore works, and the
+notebook can be run from top to bottom anywhere.
 
 For a compact end-to-end run, open
 `MLP_Handwritten_Digit_Classifier.ipynb` at the repository root: it loads the
@@ -396,11 +454,11 @@ explanations, run the numbered notebooks in order:
 To re-execute everything from the command line:
 
 ```bash
-python -m nbconvert --to notebook --execute --inplace MLP_Handwritten_Digit_Classifier.ipynb
-python -m nbconvert --to notebook --execute --inplace notebooks/01_binary_perceptron.ipynb
-python -m nbconvert --to notebook --execute --inplace notebooks/02_binary_digit_classifier.ipynb
-python -m nbconvert --to notebook --execute --inplace notebooks/03_mlp_xor.ipynb
-python -m nbconvert --to notebook --execute --inplace notebooks/04_mlp_mnist.ipynb
+python3 -m nbconvert --to notebook --execute --inplace MLP_Handwritten_Digit_Classifier.ipynb
+python3 -m nbconvert --to notebook --execute --inplace notebooks/01_binary_perceptron.ipynb
+python3 -m nbconvert --to notebook --execute --inplace notebooks/02_binary_digit_classifier.ipynb
+python3 -m nbconvert --to notebook --execute --inplace notebooks/03_mlp_xor.ipynb
+python3 -m nbconvert --to notebook --execute --inplace notebooks/04_mlp_mnist.ipynb
 ```
 
 Training the MNIST MLP typically takes one to two minutes on an unloaded
@@ -457,7 +515,7 @@ The `tests/` directory uses only the standard-library `unittest` framework, so
 no extra dependency is required. Run the suite from the repository root:
 
 ```bash
-python -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 ```
 
 The tests check behaviour rather than merely checking that functions run. They
@@ -515,15 +573,15 @@ digits are confused (for example, 4/9 and 3/5/8).
 
 ## Documentation
 
-- [References](docs/references.md) — the papers and tools behind the project.
-- [Contributions](docs/contributions.md) — milestone breakdown and AI-assistance
+- [References](documentation/references.md) — the papers and tools behind the project.
+- [Contributions](documentation/contributions.md) — milestone breakdown and AI-assistance
   disclosure.
 
 ## Contributors
 
 This is a collaborative student project. The full contributor list and the
 project's AI-assistance disclosure are in
-[Contributions](docs/contributions.md).
+[Contributions](documentation/contributions.md).
 
 - Nathaniel (repository owner) — [@ohnathani](https://github.com/ohnathani)
 - Sara Belga — [@aratzki](https://github.com/aratzki)

@@ -1,0 +1,739 @@
+/* Flat, quiet styling: warm off-white page, white panels with hairline borders,
+   one blue accent. Tokens follow the same palette as the PageRank demo. */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f5f1;
+  --surface: #ffffff;
+  --surface-raised: #f8f8f5;
+  --surface-sunken: #f0f1ec;
+  --border: #e2e2da;
+  --border-strong: #cbcdc3;
+  --text: #191b20;
+  --muted: #575d6b;
+  --subtle: #636a76;
+  --primary: #2447d8;
+  --primary-strong: #1936ac;
+  --primary-soft: #edf0ff;
+  --primary-border: #c5cdf7;
+  --on-primary: #ffffff;
+  --bar: #6478d8;
+  --dot: #dcdcd3;
+  --track: #e9eae3;
+  --ok: #16704a;
+  --radius: 12px;
+  --radius-sm: 7px;
+  --shadow-panel: 0 1px 2px #191b200a, 0 14px 34px -30px #191b2059;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1014;
+  --surface: #171a20;
+  --surface-raised: #1d2129;
+  --surface-sunken: #12151a;
+  --border: #2a2f39;
+  --border-strong: #3b4250;
+  --text: #eceef4;
+  --muted: #a8afbc;
+  --subtle: #878f9d;
+  --primary: #8aa4ff;
+  --primary-strong: #b3c3ff;
+  --primary-soft: #8aa4ff24;
+  --primary-border: #8aa4ff4d;
+  --on-primary: #0d1428;
+  --bar: #6b7ab0;
+  --dot: #343b49;
+  --track: #232833;
+  --ok: #7ee0ad;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 28px 24px 56px;
+}
+
+/* header ------------------------------------------------------------------ */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+.icon-button {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+/* panels ------------------------------------------------------------------ */
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-panel);
+  padding: 18px 20px 20px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin-bottom: 6px;
+}
+
+.panel-head-tight {
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 660;
+  letter-spacing: -0.018em;
+  line-height: 1.25;
+}
+
+h2.subhead {
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -0.005em;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.description {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 82ch;
+}
+
+.banner {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary-strong);
+  font-size: 13.5px;
+}
+
+/* workspace: canvas on the left, read-out on the right --------------------- */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  margin-top: 4px;
+}
+
+.canvas-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* the paper and its dot grid live on the frame; the canvas holds only ink, so
+   it can be inverted for the dark theme without touching a single pixel */
+.pad-frame {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.1px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#pad {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 300px;
+}
+
+.brush {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.brush input[type="range"] {
+  width: 96px;
+  height: 20px;
+  accent-color: var(--primary);
+}
+
+.button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+
+.samples {
+  max-width: 300px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.samples-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.samples-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sample {
+  min-width: 38px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.sample:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+
+.sample[aria-pressed="true"] {
+  border-color: var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* read-out ---------------------------------------------------------------- */
+.readout {
+  min-width: 0;
+}
+
+.prediction {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.prediction-digit {
+  flex: 0 0 auto;
+  min-width: 76px;
+  text-align: center;
+  font-size: 56px;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.prediction-digit.is-empty {
+  color: var(--border-strong);
+  font-size: 44px;
+}
+
+.readout[data-state="empty"] .bars {
+  display: none;
+}
+
+.prediction-meta {
+  min-width: 0;
+}
+
+.confidence {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 550;
+}
+
+.sample-note {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sample-note.is-match {
+  color: var(--ok);
+}
+
+.bars {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+  max-width: 440px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--subtle);
+}
+
+.bar-digit {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.bar-track {
+  height: 6px;
+  background: var(--track);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--bar);
+  transition: width 130ms ease;
+}
+
+.bar-value {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.bar-row.is-top {
+  color: var(--text);
+}
+
+.bar-row.is-top .bar-fill {
+  background: var(--primary);
+}
+
+.bar-row.is-top .bar-value {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* activations ------------------------------------------------------------- */
+.internals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 6px;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+  min-width: 0;
+}
+
+.figure canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+
+/* the input keeps MNIST's own black, the activation maps sit on the panel */
+.figure-input canvas {
+  background: #0b0c0f;
+}
+
+#layer-a1,
+#layer-a2 {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.figure-input canvas {
+  width: 112px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
+
+#layer-a1 {
+  width: 192px;
+  aspect-ratio: 2 / 1;
+  height: auto;
+}
+
+#layer-a2 {
+  width: 96px;
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
+
+.internals-card[data-state="empty"] .figure canvas {
+  background: var(--surface-sunken);
+  outline: 1px dashed var(--border-strong);
+  outline-offset: -1px;
+}
+
+figure figcaption {
+  margin-top: auto;
+  padding-top: 7px;
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+.logits {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  align-content: start;
+}
+
+.logit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 2px;
+  border-radius: 5px;
+  background: var(--surface-sunken);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  overflow: hidden;
+}
+
+.logit > span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.logit-digit {
+  display: block;
+  font-size: 9.5px;
+  opacity: 0.75;
+}
+
+.logit.is-top {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--primary-border);
+}
+
+/* method ------------------------------------------------------------------ */
+code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+
+.description a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--primary-border);
+}
+
+.description a:hover {
+  color: var(--primary-strong);
+}
+
+.model-line {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+/* footer ------------------------------------------------------------------ */
+.page-footer {
+  margin-top: 22px;
+}
+
+.page-footer .hint {
+  margin: 0;
+}
+
+.page-footer a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.page-footer a:hover {
+  color: var(--primary);
+  border-color: var(--primary-border);
+}
+
+.page-footer span {
+  margin: 0 6px;
+  color: var(--border-strong);
+}
+
+:root[data-theme="dark"] .pad-frame {
+  background-color: #12151a;
+  border-color: var(--border-strong);
+}
+
+/* CSS filters are visual only: getImageData still sees the dark ink, so the
+   network is fed exactly what it was trained on. */
+:root[data-theme="dark"] #pad {
+  filter: invert(1);
+}
+
+/* utilities --------------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:where(button, a, summary, input):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* narrow screens ---------------------------------------------------------- */
+@media (max-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .internals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .canvas-column {
+    align-items: center;
+  }
+
+  .controls,
+  .samples {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding: 18px 12px 36px;
+  }
+
+  .panel {
+    padding: 14px 14px 16px;
+  }
+
+  .tagline {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .description {
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+
+  .pad-frame {
+    max-width: 200px;
+  }
+
+  .controls,
+  .samples {
+    max-width: 240px;
+  }
+
+  .prediction {
+    margin-bottom: 10px;
+  }
+
+  .prediction-digit {
+    min-width: 64px;
+    font-size: 46px;
+  }
+}
+
+/* the smallest phones: a little less canvas so the prediction still fits */
+@media (max-width: 380px) {
+  .pad-frame {
+    max-width: 186px;
+  }
+
+  .workspace {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
