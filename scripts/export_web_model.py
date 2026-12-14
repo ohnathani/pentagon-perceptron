@@ -87,9 +87,11 @@ def export_model(npz_path: Path, accuracy: float | None) -> dict:
         )
 
     return {
-        "source": str(npz_path.relative_to(PROJECT_ROOT))
-        if npz_path.is_relative_to(PROJECT_ROOT)
-        else str(npz_path),
+        "source": (
+            npz_path.relative_to(PROJECT_ROOT).as_posix()
+            if npz_path.is_relative_to(PROJECT_ROOT)
+            else npz_path.as_posix()
+        ),
         "layer_sizes": model.layer_sizes,
         "parameter_count": int(
             sum(w.size + b.size for w, b in zip(model.weights, model.biases))
