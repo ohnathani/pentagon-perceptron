@@ -434,10 +434,26 @@
     banner.hidden = false;
   }
 
+  /* A refresh while the 1 MB model is downloading can leave a truncated entry
+     in the HTTP cache, and a CDN can hand back an empty body. One retry that
+     bypasses the cache tells either of those apart from a missing file. */
+  async function fetchJson(url) {
+    async function read(options) {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const text = await response.text();
+      if (text === "") throw new Error("empty response");
+      return JSON.parse(text);
+    }
+    try {
+      return await read();
+    } catch (error) {
+      return read({ cache: "no-store" });
+    }
+  }
+
   async function loadModel() {
-    const response = await fetch("./model.json");
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    model = globalThis.MLPWeb.createModel(await response.json());
+    model = globalThis.MLPWeb.createModel(await fetchJson("./model.json"));
     const accuracy =
       model.testAccuracy === null || model.testAccuracy === undefined
         ? "accuracy unavailable"
@@ -454,9 +470,7 @@
 
   async function loadSamples() {
     try {
-      const response = await fetch("./samples.json");
-      if (!response.ok) return;
-      const payload = await response.json();
+      const payload = await fetchJson("./samples.json");
       samples = payload.samples || [];
       buildSampleButtons();
     } catch (error) {
