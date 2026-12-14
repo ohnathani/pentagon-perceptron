@@ -90,6 +90,10 @@ body {
   min-width: 0;
 }
 
+.brand-text {
+  min-width: 0;
+}
+
 .brand-mark {
   flex: 0 0 auto;
   display: grid;
@@ -529,6 +533,14 @@ figure figcaption {
   padding-top: 7px;
   font-size: 11.5px;
   color: var(--subtle);
+}
+
+.figure-logits {
+  justify-content: flex-start;
+}
+
+.figure-logits .logits {
+  width: 100%;
 }
 
 .logits {
